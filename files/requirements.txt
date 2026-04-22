@@ -1,0 +1,46 @@
+# MT Autocraft GenAI Pipeline — Requirements
+# Layer 1: OCR
+google-cloud-vision==3.7.0
+azure-ai-documentintelligence==1.0.0
+
+# Layer 2: Pre-processing & Chunking
+ftfy==6.2.0
+pyspellchecker==0.8.1
+llama-index-core==0.11.0
+llama-index-embeddings-openai==0.2.0
+spacy==3.7.5
+
+# Layer 3: Embeddings
+openai==1.40.0
+sentence-transformers==3.0.0      # for BGE-M3 / E5 on-premise
+
+# Layer 4: Vector Store
+pinecone-client==4.1.0
+chromadb==0.5.0                   # local dev
+
+# Layer 5: RAG Orchestration
+langchain==0.2.14
+langchain-openai==0.1.22
+langchain-community==0.2.12
+rank-bm25==0.2.2
+
+# Layer 6: LLM
+anthropic==0.34.0
+
+# Layer 7: Output & API
+fastapi==0.112.0
+uvicorn[standard]==0.30.6
+python-docx==1.1.2
+openpyxl==3.1.5
+python-jose[cryptography]==3.3.0  # JWT
+
+# Layer 8: Observability
+langsmith==0.1.99
+ragas==0.1.18
+
+# Infrastructure
+boto3==1.35.0                     # S3 data lake
+pydantic==2.8.0
+python-dotenv==1.0.1
+tenacity==8.5.0                   # retry logic
+structlog==24.4.0
